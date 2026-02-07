@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: quickbite-app-pod
+  namespace: quickbite-app-ns
+
+spec:
+  containers:
+  - name: quickbite-app-container
+    image: namanlko/quickbite-app:latest
+    ports:
+    - containerPort: 80

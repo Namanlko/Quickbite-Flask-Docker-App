@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: quickbite-app-deployment
+  namespace: quickbite-app-ns
+  labels:
+    app: quickbite-app
+
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: quickbite-app
+  template:
+    metadata:
+      name: quickbite-app-pod
+      labels:
+        app: quickbite-app
+    spec:
+      containers:
+      - name: quickbiteapp-container
+        image: namanlko/quickbite-app:latest
+        ports:
+        - containerPort: 80
+
