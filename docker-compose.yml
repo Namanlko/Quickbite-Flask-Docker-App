@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  quickbite-app:
+    image: quickbite-app:latest
+    container_name: quickbite-app-container
+    ports:
+      - "80:80"
+    restart: unless-stopped
